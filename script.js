@@ -5,9 +5,11 @@ const tasks = defaultTasks();
 const list = document.getElementById("task-list");
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
+const count = document.getElementById("task-count");
 
 // Affiche toutes les tâches dans la page
 function render() {
+count.textContent = "Tâches à faire : " + countRemaining(tasks);
  list.innerHTML = "";
  tasks.forEach(function (task, index) {
  const item = document.createElement("li");
